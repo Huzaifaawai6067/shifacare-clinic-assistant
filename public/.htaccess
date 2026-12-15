@@ -1,0 +1,49 @@
+# ShifaCare - Apache settings for Namecheap shared hosting
+
+Options -Indexes
+DirectoryIndex index.php
+
+# Force HTTPS (enable after AutoSSL is active)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Block the fallback private folder and hidden files completely
+    RewriteRule ^private(/|$) - [F,L]
+    RewriteRule (^|/)\. - [F,L]
+</IfModule>
+
+# Never serve config, logs, SQL or markdown files
+<FilesMatch "\.(env|ini|log|sql|md|sh|bak|example|json|lock|dist)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<FilesMatch "^locate_app\.php$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "same-origin"
+    Header always set X-Frame-Options "DENY"
+    Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+</IfModule>
+
+# Upload limit for API requests
+<IfModule mod_php.c>
+    php_value post_max_size 64K
+</IfModule>
