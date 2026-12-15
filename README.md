@@ -12,9 +12,9 @@ Reception staff see every appointment, can filter by doctor, date and status, re
 
 | | |
 |---|---|
-| Team ID | _TODO_ |
-| Team name | _TODO_ |
-| University | _TODO_ |
+| Team ID | IH-RKP2CA |
+| Team name | Vibebotics |
+| University | FAST Lahore (Muhammad Huzaifa Awais, Hamna Binte Kamran); COMSATS (Zaira Harmain) |
 
 | Member | Role | Responsibilities |
 |---|---|---|
@@ -24,16 +24,16 @@ Reception staff see every appointment, can filter by doctor, date and status, re
 
 ## Live demo
 
-**Pending:** _TODO: https://your-domain/clinic/_
+https://huzaifaawais.me
 
 ## Demo video
 
-**Pending:** _TODO: Google Drive link (Anyone with the link: Viewer, max 3 minutes)_
+https://drive.google.com/file/d/1VJuoWlPhCsY-FB7jDQIDHyuUdDVI5lo6/view?usp=sharing
 
 ## Figma design
 
 The interface was designed with Figma AI (Figma Make) and rebuilt as HTML and Tailwind CSS connected to the PHP API. The production UI uses one plain font (DM Sans) for readability.
-Figma link: _TODO: add only if approved for public sharing_
+Figma link: not public
 
 Screenshots of the integrated application (local test environment; the label "Clinic scheduler (offline rules)" appears because no AI key was configured there):
 
