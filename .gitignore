@@ -1,0 +1,24 @@
+# Secrets - never commit
+.env
+.env.*
+!.env.example
+config/config.php
+
+# Runtime files
+*.log
+storage/logs/*
+!storage/logs/.gitkeep
+!storage/logs/.htaccess
+
+# Build output, archives, backups
+dist/
+node_modules/
+*.zip
+*.bak
+*.backup
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
